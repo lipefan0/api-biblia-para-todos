@@ -1,0 +1,22 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+###
+
+GET http://localhost:8080/api/bible/GEN/1
+###
+
+GET http://localhost:8080/api/bible/GEN/1?page=2
+###
+
+GET http://localhost:8080/api/bible/GEN/1?page=4
+###
+
+GET http://localhost:8080/api/bible/books
+###
+
+GET http://localhost:8080/api/bible/books/GEN/details
+###
+
+GET http://localhost:8080/api/bible/search/versiculo?keyword=Moisés&page=2

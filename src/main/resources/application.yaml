@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: Biblia Para Todos
+
+  datasource:
+    url: jdbc:postgresql://5.78.92.146:5444/bibliaParaTodos
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    hibernate:
+        ddl-auto: update
+    show-sql: true
+
+  ai:
+    openai:
+      api-key: sk-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
