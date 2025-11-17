@@ -12,6 +12,7 @@ import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.domain.Specification
 import org.springframework.stereotype.Service
+import kotlin.text.get
 
 @Service
 class BibleService(
@@ -49,20 +50,13 @@ class BibleService(
     fun searchByKeyword(keyword: String, page: Int): SearchResponseDTO {
         val pageable: Pageable = PageRequest.of(page - 1, 10)
 
-        // 1. Quebramos a frase do utilizador em palavras individuais
-        val searchWords = keyword.split(" ").filter { it.isNotBlank() }
-
-        // 2. Construímos uma "Specification" que exige que o texto contenha TODAS as palavras
         val specification = Specification<Verse> { root, _, criteriaBuilder ->
-            // Criamos uma lista de predicados (condições LIKE)
-            val predicates = searchWords.map { word ->
-                criteriaBuilder.like(criteriaBuilder.lower(root.get("text")), "%${word.lowercase()}%")
-            }
-            // Juntamos todos com "AND"
-            criteriaBuilder.and(*predicates.toTypedArray())
+            criteriaBuilder.like(
+                criteriaBuilder.lower(root.get("text")),
+                "%${keyword.trim().lowercase()}%"
+            )
         }
 
-        // 3. Executamos a busca com a nossa especificação dinâmica
         val versesPage = verseRepository.findAll(specification, pageable)
 
         val resultDTO = versesPage.content.map { verse ->
@@ -77,7 +71,7 @@ class BibleService(
         return SearchResponseDTO(
             currentPage = versesPage.number + 1,
             totalPages = versesPage.totalPages,
-            totalResults = versesPage.totalElements, // Número total de versículos encontrados
+            totalResults = versesPage.totalElements,
             results = resultDTO
         )
     }
